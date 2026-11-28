@@ -17,7 +17,33 @@ export async function GET(request: Request) {
         return matchesTitle && matchesPrice;
     });
 
-    return Response.json(filteredProducts);
+    const sort = searchParams.get("sort") || "";
+
+    if (sort === "price-asc") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+    }
+    if (sort === "price-desc") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+    }
+    if (sort === "title-asc") {
+        filteredProducts.sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sort === "title-desc") {
+        filteredProducts.sort((a, b) => b.title.localeCompare(a.title));
+    }
+
+    const page = Number(searchParams.get("page")) || 1;
+    const limit = 3;
+
+    const start = (page - 1) * limit;
+    const end = start + limit;
+
+    const paginatedProducts = filteredProducts.slice(start, end);
+
+    return Response.json({
+        products: paginatedProducts,
+        total: filteredProducts.length,
+    });
 }
 
 export async function POST(request: Request) {
