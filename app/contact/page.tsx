@@ -14,7 +14,7 @@ export default function ContactPage() {
                     </h2>
 
                     <p className="mt-1 text-lg font-semibold text-gray-900">
-                        +998 XX XXX XX XX
+                        +998 94 666 68 60
                     </p>
                 </div>
 
